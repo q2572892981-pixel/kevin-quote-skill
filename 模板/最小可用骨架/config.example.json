@@ -1,0 +1,11 @@
+{
+  "vision": {
+    "baseUrl": "https://你的服务商地址/v1",
+    "model": "你的视觉模型名",
+    "apiKey": "换成你自己的密钥（也可用环境变量）"
+  },
+  "pricing": {
+    "targetMargin": 30,
+    "defaultDiscount": 100
+  }
+}

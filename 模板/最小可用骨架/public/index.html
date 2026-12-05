@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>定制报价 · 骨架 v0.1</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>定制报价 · 骨架 <small>v0.1</small></h1>
+  <p class="hint"><b>先填成本。</b>毛利是按成本反推的——不知道成本，就不知道毛利。</p>
+
+  <section class="card">
+    <h2>1. 先填综合成本（毛利从这里反推）</h2>
+    <div class="grid">
+      <label>综合成本（材料＋五金＋加工＋人工＋物流）<input id="cost" type="number" min="0" step="0.01" value="0" placeholder="你的成本，必填"></label>
+      <label>目标毛利率 %<input id="margin" type="number" min="0" max="99" step="0.1" value="30"></label>
+      <label>折扣 %<input id="discount" type="number" min="10" max="100" step="1" value="100"></label>
+    </div>
+    <div id="result" class="result"></div>
+    <div class="row">
+      <button id="export" class="ghost">导出 CSV（Excel 可编辑）</button>
+      <button id="demo" class="ghost">演示数据（全是假数字）</button>
+    </div>
+    <p class="mini">「综合成本包含什么」是每家门店的口径，先想清楚再填，见 references/成本口径.md。</p>
+  </section>
+
+  <section class="card">
+    <h2>2. 柜体明细</h2>
+    <table>
+      <thead><tr><th>柜子</th><th>计价方式</th><th>长度 m</th><th>高度 m</th><th>单价</th><th>小计</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <button id="add" class="ghost">＋ 添加一行</button>
+    <p class="mini">按面积算：长度×高度×单价；按延米算：长度×单价，高度不用填。</p>
+  </section>
+
+  <section class="card">
+    <h2>3. 图纸识别（可选）</h2>
+    <div class="row">
+      <input type="file" id="file" accept="image/png,image/jpeg,image/webp">
+      <button id="recognize">识别柜子</button>
+      <span id="visionState" class="msg"></span>
+    </div>
+    <p class="mini" id="visionHint"></p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
